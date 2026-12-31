@@ -80,11 +80,11 @@ function App() {
             setMessage("Student added successfully!");
             await fetchStudents();
         } catch (error) {
-            setMessage(
-                error.response?.data?.message ||
-                "Unable to add student"
-            );
-        }
+    const message = error.response?.data?.message || "Something went wrong";
+
+    console.error(message);
+    alert(message);
+}
     };
  
     // Delete a student
