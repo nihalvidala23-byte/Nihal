@@ -183,6 +183,12 @@ function App() {
                 // Login Form
                 <form onSubmit={handleLogin} className="login">
 
+                    <img
+        src="/MB.jpg"
+        alt="Student Login"
+        className="MB"
+    />
+
                     <h2>User Login</h2>
 
                     <input
