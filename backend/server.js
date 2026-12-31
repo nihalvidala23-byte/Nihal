@@ -112,7 +112,19 @@ app.get("/api/students", verifyToken, (req, res) => {
 // POST /api/students - protected endpoint
 app.post("/api/students", verifyToken, (req, res) => {
     const { name, course } = req.body;
- 
+ const existingStudent = students.find(
+    s =>
+        s.name.trim().toLowerCase() === name.trim().toLowerCase() &&
+        s.course.trim().toLowerCase() === course.trim().toLowerCase()
+);
+
+if (existingStudent) {
+    console.error("Duplicate student: Same name and course already exist!");
+
+    return res.status(409).json({
+        message: "A student with the same name and course already exists!"
+    });
+}
     if (!name || !course) {
         return res.status(400).json({
             message: "Name and course are required"
