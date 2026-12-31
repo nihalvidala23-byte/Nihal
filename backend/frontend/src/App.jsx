@@ -17,6 +17,7 @@ function App() {
     const [course, setCourse] = useState("");
     const [message, setMessage] = useState("");
     const [popup, setPopup] = useState("");
+    const [popupType, setPopupType] = useState("");
 
     // Login
     const handleLogin = async (e) => {
@@ -72,9 +73,9 @@ function App() {
     const duplicate = students.some(
         student =>
             student.name.trim().toLowerCase() ===
-                name.trim().toLowerCase() &&
+            name.trim().toLowerCase() &&
             student.course.trim().toLowerCase() ===
-                course.trim().toLowerCase()
+            course.trim().toLowerCase()
     );
 
     if (duplicate) {
@@ -97,10 +98,10 @@ function App() {
         setName("");
         setCourse("");
 
-        await fetchStudents();
-
         setPopupType("success");
         setPopup("Student added successfully!");
+
+        await fetchStudents();
 
     } catch (error) {
         setPopupType("error");
@@ -150,7 +151,7 @@ function App() {
             <p className="message">{message}</p>
 
             {/* Custom Popup */}
-            {popup && (
+            {popup !== "" && (
     <div className="popup-overlay">
         <div className={`popup-box ${popupType}`}>
 
@@ -166,7 +167,10 @@ function App() {
 
             <p>{popup}</p>
 
-            <button onClick={() => setPopup("")}>
+            <button onClick={() => {
+                setPopup("");
+                setPopupType("");
+            }}>
                 OK
             </button>
 
