@@ -67,46 +67,49 @@ function App() {
 
     // Add Student and Prevent Duplicates
     const addStudent = async (e) => {
-        e.preventDefault();
+    e.preventDefault();
 
-        const duplicate = students.some(
-            student =>
-                student.name.trim().toLowerCase() ===
-                    name.trim().toLowerCase() &&
-                student.course.trim().toLowerCase() ===
-                    course.trim().toLowerCase()
+    const duplicate = students.some(
+        student =>
+            student.name.trim().toLowerCase() ===
+                name.trim().toLowerCase() &&
+            student.course.trim().toLowerCase() ===
+                course.trim().toLowerCase()
+    );
+
+    if (duplicate) {
+        setPopupType("error");
+        setPopup("You cannot add the same student!");
+        return;
+    }
+
+    try {
+        await axios.post(
+            `${API}/students`,
+            { name, course },
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            }
         );
 
-        if (duplicate) {
-            setPopup("You cannot add the same student!");
-            return;
-        }
+        setName("");
+        setCourse("");
 
-        try {
-            await axios.post(
-                `${API}/students`,
-                { name, course },
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
-                }
-            );
+        await fetchStudents();
 
-            setName("");
-            setCourse("");
+        setPopupType("success");
+        setPopup("Student added successfully!");
 
-            await fetchStudents();
-
-            setPopup("Student added successfully!");
-
-        } catch (error) {
-            setPopup(
-                error.response?.data?.message ||
-                "Unable to add student"
-            );
-        }
-    };
+    } catch (error) {
+        setPopupType("error");
+        setPopup(
+            error.response?.data?.message ||
+            "Unable to add student"
+        );
+    }
+};
 
     // Delete Student
     const deleteStudent = async (id) => {
@@ -148,22 +151,28 @@ function App() {
 
             {/* Custom Popup */}
             {popup && (
-                <div className="popup-overlay">
-                    <div className="popup-box">
+    <div className="popup-overlay">
+        <div className={`popup-box ${popupType}`}>
 
-                        <div className="popup-icon">!</div>
+            <div className="popup-icon">
+                {popupType === "success" ? "✓" : "!"}
+            </div>
 
-                        <h2>Notice</h2>
+            <h2>
+                {popupType === "success"
+                    ? "Success!"
+                    : "Duplicate Student"}
+            </h2>
 
-                        <p>{popup}</p>
+            <p>{popup}</p>
 
-                        <button onClick={() => setPopup("")}>
-                            OK
-                        </button>
+            <button onClick={() => setPopup("")}>
+                OK
+            </button>
 
-                    </div>
-                </div>
-            )}
+        </div>
+    </div>
+)}
 
             {!token ? (
 

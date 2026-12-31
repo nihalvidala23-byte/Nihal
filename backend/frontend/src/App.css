@@ -144,3 +144,40 @@ th {
         transform: scale(1);
     }
 }
+
+
+/* SUCCESS POPUP */
+.popup-box.success .popup-icon {
+    background: #d4edda;
+    color: #28a745;
+}
+
+.popup-box.success h2 {
+    color: #28a745;
+}
+
+.popup-box.success button {
+    background: #28a745;
+}
+
+.popup-box.success button:hover {
+    background: #218838;
+}
+
+/* DUPLICATE POPUP */
+.popup-box.error .popup-icon {
+    background: #ffe5e5;
+    color: #e53935;
+}
+
+.popup-box.error h2 {
+    color: #e53935;
+}
+
+.popup-box.error button {
+    background: #1769aa;
+}
+
+.popup-box.error button:hover {
+    background: #104b80;
+}
